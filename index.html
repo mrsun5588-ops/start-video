@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صانع المحتوى</title>
+<meta name="theme-color" content="#171b2a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="صانع المحتوى">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<section class="screen on" id="s1">
+  <h1>صانع المحتوى</h1>
+  <p>من الفكرة إلى الفيديو، خطوة بخطوة.</p>
+  <button id="resumeBtn" style="display:none"></button>
+  <button id="start">البدء</button>
+</section>
+
+<section class="screen" id="s2">
+  <div class="hero"><svg class="star pulse" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z"/></svg></div>
+  <div class="bubble">
+    <p>مرحبًا! أعرف إنك تبي مساعدة، وهذا الأمر متعب، لذا بنظمه لك من البداية.</p>
+    <p>فكّر بفكرة تكون مشوقة لو شاهدتها، وليس لو لعبتها. تخيّل ذلك، وبعدها اكتب أي فكرة تجيك.</p>
+  </div>
+  <button id="next">التالي</button>
+  <button class="ghost" id="back1">رجوع</button>
+</section>
+
+<section class="screen" id="sHave">
+  <div class="hero" aria-hidden="true">💡</div>
+  <h1 style="font-size:1.8rem">هل عندك فكرة؟</h1>
+  <div class="ans"><button id="haveYes">نعم، عندي</button><button class="ghost" id="haveNo" style="margin:0">لا، ما عندي</button></div>
+  <button class="ghost" id="haveBack">رجوع</button>
+</section>
+
+<section class="screen" id="sKind">
+  <div class="hero" aria-hidden="true">🎯</div>
+  <h1 style="font-size:1.8rem">اختر مستوى فكرتك</h1>
+  <div class="ans"><button class="ghost" id="kindEasy" style="margin:0">عادية · فكرة</button><button id="kindStrong">قوية · 3 أفكار</button><button id="kindLegend">أسطورية · 5 أفكار</button></div>
+  <button class="ghost" id="kindBack">رجوع</button>
+</section>
+
+<section class="screen" id="sMine">
+  <div class="hero" aria-hidden="true">✍️</div>
+  <h1 style="font-size:1.8rem">اكتب فكرتك</h1>
+  <p>لازم الأشرطة الأربعة داخل فكرتك، والكوميديا اختيارية.</p>
+  <div id="mineBox" style="width:100%"></div>
+  <div class="hint" id="mineHint" aria-live="polite"></div>
+  <button id="mineGo" disabled>التالي</button>
+  <button class="ghost" id="mineBack">رجوع</button>
+</section>
+
+<section class="screen" id="sEasy">
+  <div class="hero" aria-hidden="true">🌱</div>
+  <h1 style="font-size:1.8rem">فكرة عادية</h1>
+  <p>فكرة وحدة، وشريطين أو أكثر بدون حد أعلى.</p>
+  <div id="easyBox" style="width:100%"></div>
+  <div class="hint" id="easyHint" aria-live="polite"></div>
+  <button id="easyGo" disabled>التالي</button>
+  <button class="ghost" id="easyBack">رجوع</button>
+</section>
+
+<section class="screen" id="s3">
+  <div class="hero" aria-hidden="true">🚀</div>
+  <h1>خمس أفكار</h1>
+  <p class="lead">اسحب الشرايط الأربعة داخل كل فكرة، ثم اختر الأفضل.</p>
+  <div id="ideas" style="width:100%"></div>
+  <div class="hint" id="hint3" aria-live="polite"></div>
+  <button id="go3" disabled>التالي</button>
+  <button class="ghost" id="back2">رجوع</button>
+</section>
+
+<section class="screen" id="sIntro">
+  <div id="scene" aria-live="polite"><div id="scIcon" aria-hidden="true"></div><h1 id="scTitle"></h1><p id="scText"></p></div>
+  <div id="dots" aria-hidden="true"></div>
+  <button id="introGo">التالي</button>
+  <button class="ghost" id="introBack">رجوع</button>
+  <button class="ghost" id="introSkip">تخطي</button>
+</section>
+
+<section class="screen" id="s4">
+  <div id="totalInfo" aria-live="polite" style="width:100%;text-align:start;font-weight:900;background:var(--card);border:2px solid var(--star);border-radius:12px;padding:10px 14px;margin-bottom:10px"></div>
+  <div id="partInfo" style="width:100%;text-align:start;font-weight:700;margin-bottom:8px"></div>
+  <div id="rects" role="group" aria-label="أجزاء الفيديو"></div>
+  <div style="width:100%;display:flex;justify-content:flex-start;margin-bottom:10px"><button class="ghost iconbtn" id="ideaBtn" aria-label="الفكرة الأساسية" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></button></div>
+  <div id="chosen" style="display:none"></div>
+  <label for="title4" id="titleLbl" style="display:none;text-align:start;font-weight:700;margin:0 0 6px;width:100%">اكتب عنوان فكرتك المختصرة التي ستحدث في هذا الجزء</label>
+  <input class="field" id="title4" maxlength="40" style="display:none;margin:0 0 10px;font-weight:700;text-align:start" placeholder="العنوان هنا">
+  <div class="box" style="width:100%"><div class="editor big" id="ed4" contenteditable="true" role="textbox" aria-multiline="true" aria-label="مستطيل الثلاثين ثانية" data-ph="اكتب سمة شعورية: تشويق أو حماس أو فضول أو استكشاف"></div></div>
+  <div class="tabs"><button class="tab" id="tabA">الحدث</button><button class="tab" id="tabM">المونتاج</button><button class="tab" id="tabF">المميزات</button><button class="tab" id="tabT">التوقيت</button></div>
+  <div id="pane4" style="width:100%">
+    <div class="hint" id="hint4" aria-live="polite"></div>
+    <button id="done4" disabled>انتهاء</button>
+    <details id="scBox"><summary>✨ الاختصارات</summary>
+      <div class="hint">اكتب الاسم وكرر آخر حرف فيه، ويتحول لشريط مميز داخل نصك. تشتغل بعد أول سمة شعورية.</div>
+      <input class="field" id="scNew" maxlength="20" placeholder="الاسم (مثل: ليريوس)" aria-label="اسم الاختصار">
+      <input class="field" id="scTxt" maxlength="30" value="يقول -" placeholder="الكلام بعده (أي شي، أو اتركه فاضي)" aria-label="الكلام بعد الاسم">
+      <button type="button" id="scAdd">إضافة الاختصار</button>
+      <div id="scList"></div>
+    </details>
+  </div>
+  <div id="paneM" style="display:none;width:100%;text-align:start">
+    <div class="hint" id="mHelp">اشخط بإصبعك فوق الكلام، وبعدها اضغط على الملوّن.</div>
+    <button type="button" class="ghost" id="pinSrc" aria-label="وضع الدبوس" style="margin:0 0 12px;padding:8px 20px;touch-action:none;cursor:grab">📌 ضع دبوس</button>
+    <div class="needs" id="mNeedsBox"><div class="needsT">الاحتياجات</div><div id="mNeedsList"></div></div>
+  </div>
+  <div id="paneT" style="display:none;width:100%;text-align:start"><div class="hint">اضغط على الكلمة اللي بعدها يبدأ توقيت، واكتب الثانية (0 إلى 30). اضغط على أي توقيت لتعديله.</div><div class="needs"><div class="needsT">التوقيتات</div><div id="tList"></div></div></div>
+  <div id="mFocus" style="display:none;width:100%;text-align:start">
+    <textarea class="field" id="mText" aria-label="طريقة المونتاج" placeholder="اكتب طريقة المونتاج اللي تبيها" style="margin:0 0 10px"></textarea>
+    <div id="mSel" class="mnote"></div>
+    <div class="ans"><button id="mSave">حفظ</button><button class="ghost" id="mDel" style="margin:0">إلغاء التحديد</button></div>
+  </div>
+  <div id="paneF" style="display:none;width:100%;text-align:start">
+    <div class="hint">اسحب الشريط وحطه بين الكلام. اضغط على الميزة عشان تكتب شرحها.</div>
+    <div id="lib"><div id="libBox"><input id="libNew" maxlength="30" aria-label="شريط ميزة جديد" placeholder="ميزة جديدة"><button type="button" id="libAdd" aria-label="إضافة">＋</button></div></div>
+    <input type="range" id="libScroll" min="0" max="100" value="0" aria-label="تمرير الشرايط">
+  </div>
+  <button id="linkAll" style="display:none;margin-top:12px">اربط الأجزاء</button>
+  <div class="hint" id="hintL" aria-live="polite"></div>
+  <button class="ghost" id="back3">رجوع</button>
+</section>
+
+<section class="screen" id="s5">
+  <div class="hero" aria-hidden="true">⏱️</div>
+  <h1>تخيّل فكرتك</h1>
+  <p>هل تتوقع إنها تاخذ 30 ثانية من الفيديو؟</p>
+  <div class="ans"><button class="ghost" id="aMore">أكثر</button><button class="ghost" id="aLess">أقل</button><button id="aYes">نعم، 30 ثانية</button></div>
+  <div class="bubble" id="advice" style="display:none"><p id="adviceText"></p></div>
+  <button class="ghost" id="back4">رجوع</button>
+</section>
+
+<section class="screen" id="s6">
+  <div class="hero" aria-hidden="true">🔗</div>
+  <h1 style="font-size:1.8rem">أجزاء فيديوك</h1>
+  <p>هذا ترتيب أجزائك.</p>
+  <div id="linkList" class="bubble" style="width:100%;text-align:start"></div>
+  <button id="linkGo">تم</button>
+  <button class="ghost" id="back5">رجوع</button>
+</section>
+
+
+
+
+<section class="screen" id="sRun">
+  <div style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div id="runInfo" style="font-weight:700"></div><button class="ghost iconbtn" id="runStar" aria-label="اذهب للفكرة" style="display:none;font-size:1.4rem">⭐</button></div>
+  <div class="hero" id="runIcon" aria-hidden="true"></div>
+  <h1 id="runTitle" style="font-size:1.8rem"></h1>
+  <p id="runText"></p>
+  <div id="runList" style="width:100%"></div>
+  <div id="runQuote" class="mnote" style="display:none;width:100%;text-align:start;font-weight:700"></div>
+  <div id="runNote" class="mnote" style="display:none;width:100%;text-align:start"></div>
+  <button id="runGo">التالي</button>
+  <button class="ghost" id="runBack">رجوع</button>
+</section>
+
+<section class="screen" id="sView">
+  <button class="ghost" id="viewBack">→ رجوع للتنفيذ</button>
+  <div id="viewTitle"></div>
+  <div id="viewBody" class="mnote"></div>
+</section>
+
+<section class="screen" id="sThPick">
+  <div class="hero" aria-hidden="true">🏆</div>
+  <h1 style="font-size:1.8rem">اختر أقوى فكرة</h1>
+  <p>اختر من الأجزاء (غير الأول) الفكرة اللي تصير صورتك المصغرة. المقترح هو اللي فيه أكثر شرايط مميزات، وتقدر تختار غيره.</p>
+  <div id="thList" style="width:100%"></div>
+  <button id="thPickGo">هذي صورتي المصغرة</button>
+  <button class="ghost" id="thPickBack">رجوع</button>
+</section>
+
+<section class="screen" id="sThNeed">
+  <div class="hero" aria-hidden="true">🖼️</div>
+  <h1 style="font-size:1.8rem">هذي الفكرة هي صورتها المصغرة</h1>
+  <div id="thIdeaBox" class="mnote" style="width:100%;text-align:start;font-weight:700"></div>
+  <div class="needs" style="width:100%;text-align:start;margin-bottom:20px"><div class="needsT">تحتاج</div><div class="mtxt">1- صورة شخصية مناسبة: صورتك أو صورة تمثل قناتك</div></div>
+  <button id="thNeedGo">موافق</button>
+  <button class="ghost" id="thNeedBack">رجوع</button>
+</section>
+
+<section class="screen" id="sThApps">
+  <div class="hero" aria-hidden="true">🛠️</div>
+  <h1 style="font-size:1.8rem">بنسوي صورتك بأقصى القدرات</h1>
+  <p>بالبداية، هل عندك هالتطبيقات؟ علّم على كل واحد عندك. ما عندك واحد؟ حمّله أول وبعدين علّم عليه.</p>
+  <div id="thApps"></div>
+  <button id="thAppsGo" disabled>التالي</button>
+  <button class="ghost" id="thAppsBack">رجوع</button>
+</section>
+
+<section class="screen" id="sTh">
+  <div id="thCount" style="width:100%;text-align:start;font-weight:700;margin-bottom:8px"></div>
+  <div class="hero" id="thIcon" aria-hidden="true"></div>
+  <h1 id="thTitle" style="font-size:1.8rem"></h1>
+  <p id="thText"></p>
+  <div id="thPart" class="mnote" style="display:none;width:100%;text-align:start;font-weight:700;margin-bottom:18px"></div>
+  <div class="tabs" id="thChoices" style="display:none"></div>
+  <input class="field" id="thInput" maxlength="40" style="display:none;margin:0 0 14px;text-align:start" aria-label="الكلام اللي يطلع على الصورة" placeholder="اكتب الكلام هنا">
+  <div id="thCard" style="display:none;width:100%">
+    <pre id="thPrompt" dir="ltr"></pre>
+    <div class="ans" style="margin-top:12px"><button type="button" id="thCopy" style="margin:0">نسخ</button></div>
+  </div>
+  <button id="thGo">تم</button>
+  <button class="ghost" id="thBack">رجوع</button>
+</section>
+
+<button type="button" id="sndBtn" aria-label="الصوت" aria-pressed="true">🔊</button>
+
+<svg id="trail" aria-hidden="true"><polyline id="trailLine"></polyline></svg>
+
+<div id="pinPop" style="display:none">
+  <textarea class="field" id="pinText" aria-label="الاحتياج" placeholder="وش تحتاج؟" style="margin:0 0 8px;min-height:64px"></textarea>
+  <div style="display:flex;gap:8px"><button type="button" id="pinSave">حفظ</button><button type="button" class="ghost" id="pinDel">حذف</button></div>
+</div>
+
+<div id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="infoT">
+  <div class="sheet">
+    <h2 id="infoT"></h2>
+    <div class="lbl">ما هو</div>
+    <p id="infoD"></p>
+    <div class="lbl">الحل</div>
+    <div class="sol"><p id="infoS"></p></div>
+    <div id="infoActs"></div>
+  </div>
+</div>
+
+<script src="./script.js"></script>
+</body>
+</html>
